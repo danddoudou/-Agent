@@ -1,0 +1,27 @@
+groups:
+  - name: after-sales-agent
+    rules:
+      - alert: AfterSalesAgentUnavailable
+        expr: up{job="after-sales-agent"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: '应用指标连续一分钟无法抓取；同时检查进程、端口和抓取凭据。'
+      - alert: AfterSalesChatFailureRate
+        expr: |
+          (sum(rate(after_sales_ai_duration_seconds_count{stage="chat",outcome=~"error|timeout"}[5m]))
+          / clamp_min(sum(rate(after_sales_ai_duration_seconds_count{stage="chat",outcome!="cancelled"}[5m])), 0.000001) >= 0.2)
+          and sum(increase(after_sales_ai_duration_seconds_count{stage="chat",outcome!="cancelled"}[5m])) >= 5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: '五分钟聊天失败率达到 20%，且样本数不少于 5。'
+      - alert: AfterSalesChatTimeouts
+        expr: sum(increase(after_sales_ai_duration_seconds_count{stage="chat",outcome="timeout"}[5m])) >= 3
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: '五分钟内出现至少三次聊天超时。'

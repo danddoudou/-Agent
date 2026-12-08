@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "backend": {
+    "exitCode": 0,
+    "counts": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  },
+  "version": "1.1.0",
+  "frontend": {
+    "testFiles": 6,
+    "passed": 28,
+    "failed": 0,
+    "build": "PASS"
+  },
+  "faultInjection": {
+    "result": "PASS",
+    "checks": [
+      "Health/readiness minimal; support-only panel; dedicated Prometheus credential",
+      "Actual SDK 429 mapped to safe SSE error; five calls, no retry; runtime failure alert",
+      "Actual stalled model timed out; timeout metric; no tickets or sensitive metric/log labels",
+      "Scheduled alert emitted OPEN transition to rolling log"
+    ],
+    "providerChatCalls": 6,
+    "realModelCalls": 0
+  },
+  "jarSmoke": {
+    "result": "PASS",
+    "checks": [
+      "Packaged page/assets and anonymous 401",
+      "Login, owned orders and role restriction",
+      "Authenticated model SSE with R5 source footer",
+      "Model draft only, explicit confirmation, idempotent ticket and owner isolation",
+      "Support workflow, repeated request and three audit records",
+      "Successful chat dashboard counters and instrumented real tool/workflow methods",
+      "Packaged JAR restart preserves completed ticket and audit history"
+    ],
+    "liveChatRequests": 2
+  }
+}

@@ -1,0 +1,15 @@
+# Optional external collector; built-in support dashboard requires no Prometheus installation.
+# Run Prometheus from this directory. Create secrets/metrics-token.txt locally; do not commit it.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+rule_files:
+  - alerts.yml
+scrape_configs:
+  - job_name: after-sales-agent
+    metrics_path: /actuator/prometheus
+    basic_auth:
+      username: metrics
+      password_file: secrets/metrics-token.txt
+    static_configs:
+      - targets: ['127.0.0.1:9001']
